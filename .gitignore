@@ -8,6 +8,9 @@
 # Documentation
 !README.md
 !LICENSE.md
+!docs/
+!docs/cli-proxy.md
+!docs/cli-proxy-client.py
 
 # Flake +sub-directories nix files
 !*.nix

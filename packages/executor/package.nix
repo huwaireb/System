@@ -11,9 +11,10 @@
   curl,
   expat,
   fontconfig,
+  cacert,
 }:
 let
-  version = "2.0.0-beta.17";
+  version = "2.0.0-beta.31";
 
   throwSystem = throw "executor: unsupported platform ${stdenvNoCC.hostPlatform.system}";
 
@@ -33,13 +34,13 @@ let
   platformPkg = "executor-${platform}";
 
   # The base tarball is platform-independent, so it gets one shared hash.
-  baseHash = "sha256-mAqeRbqkhofyXECU6IB9xbePOiZUyFYUiRsdkuTfQss=";
+  baseHash = "sha256-glovtXhsJmuU9aBbUkZweUFB84lQiqt1c7L1JfzytSk=";
 
   platformHashes = {
-    x86_64-linux = "sha256-rzjb05xBj1hrtS8LEmT88Ps1Ne1VT5eXv8YBRPDWbJE=";
-    aarch64-linux = "sha256-4iTi3M838dE/CUBJWkPblYqdCQNAaja0qsue8VbrkXc=";
-    x86_64-darwin = "sha256-ZpXe63CNeaV9SFQnPPZxxkjDBhoH1iFVlnQHYxo0u0g=";
-    aarch64-darwin = "sha256-EykY6P1TKw15VVFhI+N59l3r010k/PddEppmUU6AU1w=";
+    x86_64-linux = "sha256-3JwBHYTqwnOyrWo/8J4pK2TI8fQqjPaGpA3qX6IPZj8=";
+    aarch64-linux = "sha256-iqKtGM1MXSpELySPT4ThvyxNPRCCBBrC1jO2tunYbDo=";
+    x86_64-darwin = "sha256-QXm7I+v3lIn3xN6GtdxHIKgtjUbQ7QpJpEskykosDpo=";
+    aarch64-darwin = "sha256-WNXhYQ0OIjXzYmz/fao3HSC5bPwBh9oiFEwtzGT/uUY=";
   };
 
   base = fetchurl {
@@ -100,6 +101,7 @@ stdenvNoCC.mkDerivation {
     tar xzf "${runtime}" --strip-components=1 -C "$out/lib/node_modules/executor/node_modules/${platformPkg}"
 
     makeBinaryWrapper "${nodejs_24}/bin/node" "$out/bin/executor" \
+      --set-default SSL_CERT_FILE "${cacert}/etc/ssl/certs/ca-bundle.crt" \
       --add-flags "$out/lib/node_modules/executor/bin.mjs"
 
     runHook postInstall

@@ -12,10 +12,10 @@ in
 {
   imports = [
     ./agents.nix
+    ./cliproxy.nix
     ./devreaper.nix
     ./executor.nix
     ./herdr.nix
-    ./moshi.nix
     ./pi.nix
   ];
 
@@ -29,9 +29,9 @@ in
     };
 
     agents.enable = mkEnableOption "AI agent CLIs";
+    cliproxy.enable = mkEnableOption "private CLIProxyAPI hub";
     pi.enable = mkEnableOption "pi config symlinks (~/.pi, ~/.agents) + extension npm install";
     herdr.enable = mkEnableOption "herdr agent multiplexer + config";
-    moshi.enable = mkEnableOption "moshi-hook session-pairing daemon (systemd user service)";
     executor.enable = mkEnableOption "executor CLI + local daemon (systemd user service)";
     devreaper.enable = mkEnableOption "timer that stops agent-started dev servers once idle";
     devreaper.idleMinutes = mkOption {

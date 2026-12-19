@@ -8,7 +8,6 @@
     agents.enable = true;
     pi.enable = true;
     herdr.enable = true;
-    moshi.enable = true;
     executor.enable = true;
     devreaper.enable = true;
   };

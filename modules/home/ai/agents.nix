@@ -1,19 +1,20 @@
 {
   lib,
   pkgs,
-  self,
+  inputs,
   config,
   ...
 }:
 let
-  localPackages = self.packages.${pkgs.stdenv.hostPlatform.system};
+  agentPackages = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 in
 lib.mkIf config.ai.agents.enable {
   home.packages = [
-    localPackages.codex
-    localPackages.codex-acp
-    localPackages.claude-code
-    localPackages.claude-code-acp
-    localPackages.antigravity-cli
+    agentPackages.codex
+    agentPackages.codex-acp
+    agentPackages.claude-code
+    agentPackages.claude-agent-acp
+    agentPackages.opencode
+    agentPackages.grok
   ];
 }

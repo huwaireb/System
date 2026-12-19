@@ -17,11 +17,23 @@ in
     ../../modules/home
   ];
 
+  # Al Wasl office hosts over wg-office (hosts/triton/default.nix).
+  programs.ssh.settings = {
+    mocha = {
+      HostName = "192.168.0.240";
+      User = "rashid";
+    };
+    peru = {
+      HostName = "192.168.0.225";
+      User = "rashid";
+    };
+  };
+
   ai = {
+    cliproxy.enable = true;
     agents.enable = true;
     pi.enable = true;
     herdr.enable = true;
-    moshi.enable = true;
     executor.enable = true;
     devreaper.enable = true;
   };
@@ -29,8 +41,6 @@ in
   home.packages = with pkgs; [
     kicad
 
-    jetbrains-toolbox
-    jetbrains.idea
 
     t3
 
@@ -63,6 +73,9 @@ in
       Environment = [
         "T3CODE_HOME=${config.home.homeDirectory}/.t3"
         "T3_BOOT_SERVICE_UNIT=t3code.service"
+        # The same `serve` process runs T3 Connect's managed tunnel once
+        # authorized with `t3 connect link`; use Nix's relay client.
+        "T3CODE_CLOUDFLARED_PATH=${pkgs.cloudflared}/bin/cloudflared"
       ];
       ExecStart = "${t3}/bin/t3 __service-launcher";
       KillMode = "mixed";
